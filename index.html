@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Invoice - Professional Invoice Tracker</title>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Print Stylesheet -->
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+  <!-- APP CONTAINER -->
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="sidebar" class="no-print">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">A</div>
+        <div class="sidebar-title">Apex Invoice</div>
+      </div>
+      
+      <nav style="flex: 1;">
+        <ul class="sidebar-menu">
+          <li>
+            <a href="#/dashboard" class="menu-item-link active" data-view="dashboard">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/invoices" class="menu-item-link" data-view="invoices">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              <span>Invoices</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/clients" class="menu-item-link" data-view="clients">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span>Clients</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/products" class="menu-item-link" data-view="products">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              <span>Products & Services</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/settings" class="menu-item-link" data-view="settings">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+        <span style="font-size:11px; color:var(--color-text-muted);">v1.0.0</span>
+      </div>
+    </aside>
+
+    <!-- MAIN APP CONTENT VIEWPORT -->
+    <main class="app-content">
+
+      <!-- ==================== VIEW: DASHBOARD ==================== -->
+      <section id="dashboard-view" class="view-section active-view no-print">
+        <div class="view-header">
+          <div class="view-title-block">
+            <h1 class="view-title">Dashboard</h1>
+            <span class="view-subtitle">Real-time revenue metrics and financial status</span>
+          </div>
+          <div class="view-actions">
+            <button id="create-invoice-btn" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Create Invoice
+            </button>
+          </div>
+        </div>
+        
+        <!-- Summary Cards Grid -->
+        <div class="summary-cards-grid">
+          <div class="summary-card">
+            <div class="summary-card-icon" style="background-color: var(--color-success-light); color: var(--color-success);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="10" x2="12" y2="18"></line><line x1="8" y1="14" x2="16" y2="14"></line></svg>
+            </div>
+            <div class="summary-card-content">
+              <span class="summary-card-label">Collected</span>
+              <h3 class="summary-card-value" id="metric-paid">$0.00</h3>
+            </div>
+          </div>
+          
+          <div class="summary-card">
+            <div class="summary-card-icon" style="background-color: var(--color-info-light); color: var(--color-info);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div class="summary-card-content">
+              <span class="summary-card-label">Outstanding</span>
+              <h3 class="summary-card-value" id="metric-outstanding">$0.00</h3>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-card-icon" style="background-color: var(--color-danger-light); color: var(--color-danger);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <div class="summary-card-content">
+              <span class="summary-card-label">Overdue</span>
+              <h3 class="summary-card-value" id="metric-overdue" style="color: var(--color-danger);">$0.00</h3>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-card-icon" style="background-color: rgba(148, 163, 184, 0.1); color: var(--color-neutral);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </div>
+            <div class="summary-card-content">
+              <span class="summary-card-label">Drafts</span>
+              <h3 class="summary-card-value" id="metric-draft">$0.00</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Charts -->
+        <div class="dashboard-row-charts">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Billed vs Cash Collected (Last 6 Months)</span>
+            </div>
+            <div class="card-body" id="chart-monthly-revenue">
+              <!-- Render Monthly Billed vs Paid Chart -->
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Invoice Status Share</span>
+            </div>
+            <div class="card-body" id="chart-status-donut">
+              <!-- Render Status Donut Chart -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Lists -->
+        <div class="dashboard-row-lists">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Recent Invoices</span>
+              <a href="#/invoices" class="btn btn-sm btn-secondary">All Invoices</a>
+            </div>
+            <div class="card-body recent-invoices-list" id="recent-invoices-list">
+              <!-- Invoices list -->
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Recent Activity</span>
+            </div>
+            <div class="card-body">
+              <div class="activity-feed" id="dashboard-activity-feed">
+                <!-- Activity timeline -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: INVOICES ==================== -->
+      <section id="invoices-view" class="view-section no-print">
+        <div class="view-header">
+          <div class="view-title-block">
+            <h1 class="view-title">Invoices</h1>
+            <span class="view-subtitle">Search, filter, and track billing ledger</span>
+          </div>
+          <div class="view-actions">
+            <button id="export-invoices-csv-btn" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Export CSV
+            </button>
+            <button onclick="window.invoiceApp.openInvoiceEditor()" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              New Invoice
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters Bar -->
+        <div class="filters-bar">
+          <div class="search-input-wrapper">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="invoice-search" class="search-input" placeholder="Search by INV# or Client..." oninput="window.invoiceApp.ui.renderInvoices()">
+          </div>
+          <div class="filter-selects">
+            <select id="invoice-filter-status" class="form-control" onchange="window.invoiceApp.ui.renderInvoices()">
+              <option value="all">All Statuses</option>
+              <option value="Paid">Paid</option>
+              <option value="Sent">Sent</option>
+              <option value="Overdue">Overdue</option>
+              <option value="Draft">Draft</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <select id="invoice-filter-client" class="form-control" onchange="window.invoiceApp.ui.renderInvoices()">
+              <option value="all">All Clients</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Invoices Table -->
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 120px;">Invoice #</th>
+                <th>Client Name</th>
+                <th>Issued</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th class="text-right">Total Amount</th>
+                <th style="width: 140px; text-align: center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="invoices-table-body">
+              <!-- Render Invoices Rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: CLIENTS ==================== -->
+      <section id="clients-view" class="view-section no-print">
+        <div class="view-header">
+          <div class="view-title-block">
+            <h1 class="view-title">Clients Directory</h1>
+            <span class="view-subtitle">Manage client accounts and contact profiles</span>
+          </div>
+          <div class="view-actions">
+            <button id="export-clients-csv-btn" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Export CSV
+            </button>
+            <button id="add-client-btn" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="16" y1="11" x2="22" y2="11"></line></svg>
+              Add Client
+            </button>
+          </div>
+        </div>
+
+        <div class="summary-cards-grid" id="clients-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+          <!-- Render Clients Cards -->
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PRODUCTS ==================== -->
+      <section id="products-view" class="view-section no-print">
+        <div class="view-header">
+          <div class="view-title-block">
+            <h1 class="view-title">Product & Service Catalog</h1>
+            <span class="view-subtitle">Save standard line items for quick invoice creation</span>
+          </div>
+          <div class="view-actions">
+            <button id="add-product-btn" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add Item
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Description</th>
+                <th class="text-right" style="width: 140px;">Unit Price</th>
+                <th class="text-right" style="width: 120px;">Tax Rate (%)</th>
+                <th style="width: 120px; text-align: center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body">
+              <!-- Catalog rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: SETTINGS ==================== -->
+      <section id="settings-view" class="view-section no-print">
+        <div class="view-header">
+          <div class="view-title-block">
+            <h1 class="view-title">System Settings</h1>
+            <span class="view-subtitle">Configure company details, logo, default parameters, and backups</span>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <form id="settings-form" class="editor-main">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Company Profile Details</span></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label">Company Name *</label>
+                  <input type="text" id="settings-company-name" class="form-control" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Billing Email</label>
+                    <input type="email" id="settings-email" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" id="settings-phone" class="form-control">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Website</label>
+                    <input type="text" id="settings-website" class="form-control" placeholder="www.example.com">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">VAT / Tax ID</label>
+                    <input type="text" id="settings-tax-id" class="form-control" placeholder="Tax ID / Registration number">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Full Address</label>
+                  <textarea id="settings-address" class="form-control" rows="3" placeholder="Street Address, Suite, City, State, ZIP, Country"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><span class="card-title">Invoicing Preferences & Defaults</span></div>
+              <div class="card-body">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Currency</label>
+                    <select id="settings-currency" class="form-control">
+                      <option value="USD">USD ($)</option>
+                      <option value="EUR">EUR (€)</option>
+                      <option value="GBP">GBP (£)</option>
+                      <option value="JPY">JPY (¥)</option>
+                      <option value="CAD">CAD (CA$)</option>
+                      <option value="AUD">AUD (A$)</option>
+                      <option value="INR">INR (₹)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Invoice prefix</label>
+                    <input type="text" id="settings-prefix" class="form-control" placeholder="INV-">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Next Invoice Number</label>
+                    <input type="number" id="settings-next-number" class="form-control" min="1">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Default Payment Terms</label>
+                    <select id="settings-terms" class="form-control">
+                      <option value="Due on Receipt">Due on Receipt</option>
+                      <option value="Net 15">Net 15</option>
+                      <option value="Net 30">Net 30</option>
+                      <option value="Net 60">Net 60</option>
+                      <option value="Net 90">Net 90</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Default Notes / Remittance Terms</label>
+                  <textarea id="settings-notes" class="form-control" rows="4" placeholder="Standard payment instructions, bank info, thank you message, etc."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+            </div>
+          </form>
+
+          <!-- Settings Sidebar (Logo & Database Operations) -->
+          <div class="editor-sidebar">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Business Logo</span></div>
+              <div class="card-body">
+                <input type="file" id="settings-logo-file" accept="image/*" style="display:none;">
+                <div class="logo-upload-box" id="settings-logo-box">
+                  <img id="settings-logo-preview" class="logo-preview-img" style="display:none;" />
+                  <div id="logo-upload-text">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin:0 auto 8px; color:var(--color-text-muted);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <p style="font-size:12px; font-weight:600; color:var(--color-text-muted);">Click to upload logo</p>
+                    <p style="font-size:10px; color:var(--color-text-muted); margin-top:4px;">JPG, PNG or SVG</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><span class="card-title">Database Operations</span></div>
+              <div class="card-body" style="display:flex; flex-direction:column; gap:16px;">
+                <button type="button" id="btn-backup-db" class="btn btn-secondary" style="width:100%;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  Export Backup (JSON)
+                </button>
+                
+                <input type="file" id="import-db-file" accept=".json" style="display:none;">
+                <button type="button" id="btn-restore-db" class="btn btn-secondary" style="width:100%;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Import Backup (JSON)
+                </button>
+                
+                <hr style="border:none; border-top:1px solid var(--color-border);">
+                
+                <button type="button" id="btn-reset-db" class="btn btn-danger btn-sm" style="width:100%;">
+                  Reset Mock Database
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: INVOICE DETAIL (PDF PREVIEW) ==================== -->
+      <section id="invoice-detail-view" class="view-section">
+        <div class="view-header no-print">
+          <div class="view-title-block">
+            <h1 class="view-title">Invoice Details</h1>
+            <span class="view-subtitle">Preview, print, email, or log payments for this invoice</span>
+          </div>
+          <div class="view-actions">
+            <button id="detail-back-btn" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              Back
+            </button>
+            <button id="detail-portal-btn" class="btn btn-secondary" style="color:var(--color-primary);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              Client View
+            </button>
+            <button id="detail-email-btn" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              Email Draft
+            </button>
+            <button id="detail-print-btn" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+              Print / Save PDF
+            </button>
+            <button id="detail-edit-btn" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+              Edit
+            </button>
+            <button id="detail-sent-btn" class="btn btn-success">Mark as Sent</button>
+            <button id="detail-pay-btn" class="btn btn-success">Log Payment</button>
+            <button id="detail-cancel-btn" class="btn btn-danger">Cancel Invoice</button>
+          </div>
+        </div>
+
+        <!-- Rendered invoice PDF body container -->
+        <div id="invoice-pdf-container">
+          <!-- Dynamic PDF content generated here -->
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: CREATE/EDIT INVOICE ==================== -->
+      <section id="invoice-edit-view" class="view-section no-print">
+        <div class="view-header">
+          <div class="view-title-block">
+            <h1 class="view-title" id="editor-view-title">Create Invoice</h1>
+            <span class="view-subtitle">Compile line items, taxes, discounts, and payment terms</span>
+          </div>
+        </div>
+
+        <form id="invoice-form" class="editor-grid">
+          <!-- Main Form editor block -->
+          <div class="editor-main">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Client & Ledger Details</span></div>
+              <div class="card-body">
+                <div class="form-row">
+                  <div class="form-group" style="grid-column: span 2;">
+                    <label class="form-label">Bill To Client *</label>
+                    <div style="display:flex; gap:8px;">
+                      <select id="invoice-client" class="form-control" style="flex:1;" required>
+                        <option value="">-- Select Client --</option>
+                      </select>
+                      <button type="button" id="editor-quick-add-client-btn" class="btn btn-secondary btn-icon" title="Quick Add Client">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="16" y1="11" x2="22" y2="11"></line></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Purchase Order (PO) #</label>
+                    <input type="text" id="invoice-po-number" class="form-control" placeholder="e.g. PO-9018">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Issue Date *</label>
+                    <input type="date" id="invoice-issue-date" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Payment Terms</label>
+                    <select id="invoice-terms" class="form-control">
+                      <option value="Due on Receipt">Due on Receipt</option>
+                      <option value="Net 15">Net 15</option>
+                      <option value="Net 30" selected>Net 30</option>
+                      <option value="Net 60">Net 60</option>
+                      <option value="Net 90">Net 90</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Due Date *</label>
+                    <input type="date" id="invoice-due-date" class="form-control" required>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Line Items Table Card -->
+            <div class="card">
+              <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="card-title">Invoice Items</span>
+                <button type="button" id="add-item-row-btn" class="btn btn-sm btn-primary">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  Add Line Item
+                </button>
+              </div>
+              <div class="card-body" style="padding: 0; overflow-x: auto;">
+                <table class="items-editor-table">
+                  <thead>
+                    <tr>
+                      <th style="min-width: 260px;">Product/Service & Description *</th>
+                      <th style="width: 80px; text-align: right;">Qty *</th>
+                      <th style="width: 100px; text-align: right;">Price *</th>
+                      <th style="width: 80px; text-align: right;">Tax (%)</th>
+                      <th style="width: 80px; text-align: right;">Disc (%)</th>
+                      <th style="width: 110px; text-align: right;">Total Amount</th>
+                      <th style="width: 60px; text-align: center;"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="invoice-items-container">
+                    <!-- Line item rows added dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Notes & Terms -->
+            <div class="card">
+              <div class="card-header"><span class="card-title">Invoice Notes & Instructions</span></div>
+              <div class="card-body">
+                <textarea id="invoice-notes" class="form-control" rows="3" placeholder="Enter bank remittance info, check details, or standard notes..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Invoice Recap & Actions sidebar -->
+          <div class="editor-sidebar">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Invoice Summary</span></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label">Global Discount (%)</label>
+                  <input type="number" id="invoice-global-discount" class="form-control text-right" value="0" min="0" max="100" step="0.01">
+                </div>
+
+                <div class="invoice-recap-block">
+                  <div class="recap-row">
+                    <span class="text-muted">Subtotal:</span>
+                    <span>$ <span id="summary-subtotal">0.00</span></span>
+                  </div>
+                  <div class="recap-row">
+                    <span class="text-muted">Tax:</span>
+                    <span>$ <span id="summary-tax">0.00</span></span>
+                  </div>
+                  <div class="recap-row">
+                    <span class="text-muted">Global Discount:</span>
+                    <span style="color:var(--color-danger);">- $ <span id="summary-discount">0.00</span></span>
+                  </div>
+                  <div class="recap-row total-row">
+                    <span>Total:</span>
+                    <span style="color:var(--color-primary);">$ <span id="summary-total">0.00</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-body" style="display:flex; flex-direction:column; gap:12px;">
+                <button type="submit" class="btn btn-success" style="width:100%;">Save Invoice</button>
+                <button type="button" id="cancel-invoice-edit" class="btn btn-secondary" style="width:100%;">Cancel & Close</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==================== VIEW: SIMULATED CLIENT PORTAL ==================== -->
+      <section id="client-portal-view" class="view-section">
+        <!-- Client portal timeline control -->
+        <div class="client-portal-nav no-print">
+          <div style="display:flex; align-items:center; gap: 12px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-primary);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <strong style="color:var(--color-text-main);">Client Bill Portal Simulator</strong>
+          </div>
+          
+          <div class="portal-timeline">
+            <div class="timeline-step" id="step-created">
+              <span class="timeline-dot"></span>
+              <span>Issued</span>
+            </div>
+            <span class="timeline-line"></span>
+            <div class="timeline-step" id="step-viewed">
+              <span class="timeline-dot"></span>
+              <span>Viewed</span>
+            </div>
+            <span class="timeline-line"></span>
+            <div class="timeline-step" id="step-paid">
+              <span class="timeline-dot"></span>
+              <span>Settled</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button id="portal-pay-btn" class="btn btn-primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+              Pay Invoice
+            </button>
+            <button id="portal-back-btn" class="btn btn-secondary btn-sm">Exit Simulator</button>
+          </div>
+        </div>
+
+        <div id="portal-pdf-container">
+          <!-- Client bill PDF goes here -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== DIALOGS & MODALS ==================== -->
+
+  <!-- DIALOG: CLIENT CRUD -->
+  <dialog id="client-modal" closedby="any" aria-labelledby="client-modal-title">
+    <div class="dialog-header">
+      <h3 class="dialog-title" id="client-modal-title">Add Client</h3>
+      <button class="dialog-close-x" onclick="document.getElementById('client-modal').close()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <form id="client-form">
+      <div class="dialog-body">
+        <div class="form-group">
+          <label class="form-label">Company Name *</label>
+          <input type="text" id="c-company-name" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact Person</label>
+          <input type="text" id="c-contact-person" class="form-control" placeholder="Primary point of contact">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="c-email" class="form-control" placeholder="billing@client.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="text" id="c-phone" class="form-control" placeholder="+1 (555) 000-0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Billing Address</label>
+          <textarea id="c-address" class="form-control" rows="2" placeholder="Street, City, State, ZIP, Country"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tax ID / VAT Registration #</label>
+          <input type="text" id="c-tax-id" class="form-control" placeholder="VAT/Tax registration number">
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('client-modal').close()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIALOG: PRODUCT CRUD -->
+  <dialog id="product-modal" closedby="any" aria-labelledby="product-modal-title">
+    <div class="dialog-header">
+      <h3 class="dialog-title" id="product-modal-title">Add Item</h3>
+      <button class="dialog-close-x" onclick="document.getElementById('product-modal').close()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <form id="product-form">
+      <div class="dialog-body">
+        <div class="form-group">
+          <label class="form-label">Item / Service Name *</label>
+          <input type="text" id="p-name" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Default Description</label>
+          <textarea id="p-desc" class="form-control" rows="2" placeholder="Item description template"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Default Price *</label>
+            <input type="number" id="p-price" class="form-control text-right" min="0" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Default Tax Rate (%)</label>
+            <input type="number" id="p-tax" class="form-control text-right" min="0" step="0.01" value="0.00">
+          </div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('product-modal').close()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Catalog Item</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIALOG: LOG PAYMENT -->
+  <dialog id="payment-modal" closedby="any" aria-labelledby="payment-modal-title">
+    <div class="dialog-header">
+      <h3 class="dialog-title" id="payment-modal-title">Log Invoice Payment</h3>
+      <button class="dialog-close-x" onclick="document.getElementById('payment-modal').close()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <form id="payment-form">
+      <div class="dialog-body">
+        <p class="mb-4 text-sm text-muted">Record receipt of payment for Invoice <strong id="payment-modal-inv-no">#</strong></p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Payment Date *</label>
+            <input type="date" id="pay-date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amount Received *</label>
+            <input type="number" id="pay-amount" class="form-control text-right" min="0.01" step="0.01" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Payment Method</label>
+            <select id="pay-method" class="form-control">
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Cash">Cash</option>
+              <option value="PayPal">PayPal</option>
+              <option value="Check">Check</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ref / Transaction ID</label>
+            <input type="text" id="pay-ref" class="form-control" placeholder="e.g. TXN-82910">
+          </div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('payment-modal').close()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Log Payment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIALOG: EMAIL PREVIEW -->
+  <dialog id="email-modal" closedby="any" aria-labelledby="email-modal-title">
+    <div class="dialog-header">
+      <h3 class="dialog-title" id="email-modal-title">Email Invoice Draft</h3>
+      <button class="dialog-close-x" onclick="document.getElementById('email-modal').close()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-group">
+        <label class="form-label">To Address</label>
+        <input type="email" id="email-to" class="form-control" readonly>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <input type="text" id="email-subject" class="form-control" readonly>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message Template</label>
+        <textarea id="email-body" class="form-control" rows="8" style="font-family: monospace; font-size:12px;"></textarea>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('email-modal').close()">Close</button>
+      <button type="button" id="email-send-mailto-btn" class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        Open in Mail Client
+      </button>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: CLIENT PORTAL PAYMENT SIMULATION -->
+  <dialog id="portal-payment-modal" closedby="any" aria-labelledby="portal-pay-title">
+    <div class="dialog-header">
+      <h3 class="dialog-title" id="portal-pay-title">Secure Checkout</h3>
+      <button class="dialog-close-x" onclick="document.getElementById('portal-payment-modal').close()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <form id="portal-card-form">
+      <div class="dialog-body">
+        <p class="mb-4 text-xs text-muted" style="text-align: center;">Simulated credit card checkout for invoice <strong id="portal-pay-invoice-no">#</strong></p>
+        
+        <div class="form-group">
+          <label class="form-label">Pay Amount</label>
+          <input type="number" id="portal-pay-amount" class="form-control text-right font-bold" min="0.01" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Card Number</label>
+          <input type="text" class="form-control" placeholder="4111 2222 3333 4444" autocomplete="cc-number" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Expiration Date</label>
+            <input type="text" class="form-control" placeholder="MM / YY" autocomplete="cc-exp" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV / Security Code</label>
+            <input type="password" class="form-control" placeholder="123" autocomplete="cc-csc" required>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('portal-payment-modal').close()">Cancel</button>
+        <button type="submit" class="btn btn-success">Submit Secure Payment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Main Controller Entry -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

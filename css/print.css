@@ -1,0 +1,213 @@
+/* css/print.css */
+
+@media print {
+  /* Hide all UI shell elements, navigation, buttons, and settings */
+  header,
+  nav,
+  aside,
+  footer,
+  .btn,
+  .view-header,
+  .no-print,
+  .modal,
+  .theme-toggle-btn,
+  #sidebar,
+  .invoice-actions-bar,
+  .tab-navigation,
+  dialog,
+  [popover] {
+    display: none !important;
+  }
+
+  /* Reset container styles to fit full A4 / Letter pages */
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'Inter', -apple-system, sans-serif !important;
+    font-size: 12pt !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Main wrapper override */
+  .app-container {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  /* Force view content to be visible */
+  .view-section {
+    display: none !important;
+  }
+
+  /* Only display the active printable invoice container */
+  #invoice-detail-view.active-view {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Invoice page container styling */
+  .invoice-pdf-wrapper {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    width: 100% !important;
+  }
+
+  /* Table styling rules for print */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+    page-break-inside: auto !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  th, td {
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 8px 10px !important;
+    font-size: 10pt !important;
+    color: #000000 !important;
+  }
+
+  th {
+    background-color: #f1f5f9 !important;
+    font-weight: bold !important;
+    color: #000000 !important;
+  }
+
+  /* Totals block layout alignment */
+  .invoice-summary-block {
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin-top: 20px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .invoice-summary-table {
+    width: 280px !important;
+    margin: 0 !important;
+  }
+
+  .invoice-summary-table td {
+    padding: 6px 8px !important;
+    border: none !important;
+  }
+
+  .invoice-summary-table tr.border-t td {
+    border-top: 1px solid #cbd5e1 !important;
+  }
+
+  .invoice-summary-table tr.border-double-b td {
+    border-bottom: 4px double #000000 !important;
+    font-size: 12pt !important;
+    font-weight: bold !important;
+  }
+
+  /* Header flex layouts sometimes break in print, use clean grid or absolute width floats */
+  .invoice-header-grid {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 30px !important;
+  }
+
+  .invoice-header-left {
+    float: left !important;
+    width: 60% !important;
+  }
+
+  .invoice-header-right {
+    float: right !important;
+    width: 38% !important;
+    text-align: right !important;
+  }
+
+  .clearfix::after {
+    content: "" !important;
+    clear: both !important;
+    display: table !important;
+  }
+
+  /* Address block grids */
+  .invoice-address-grid {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+    margin-bottom: 30px !important;
+  }
+
+  .address-col-from {
+    float: left !important;
+    width: 48% !important;
+    border-left: 3px solid #cbd5e1 !important;
+    padding-left: 10px !important;
+  }
+
+  .address-col-to {
+    float: right !important;
+    width: 48% !important;
+    border-left: 3px solid #cbd5e1 !important;
+    padding-left: 10px !important;
+  }
+
+  /* Invoice details meta grid */
+  .invoice-meta-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .invoice-meta-list li {
+    margin-bottom: 5px !important;
+    font-size: 10pt !important;
+  }
+
+  /* Notes & Terms layout */
+  .invoice-notes-terms {
+    margin-top: 40px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .invoice-notes-card {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 4px !important;
+    padding: 12px !important;
+    background-color: #fafafa !important;
+    font-size: 9pt !important;
+    color: #475569 !important;
+  }
+
+  /* Watermarks & Badges force colors */
+  .status-badge {
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+    background: transparent !important;
+    padding: 4px 8px !important;
+    text-transform: uppercase !important;
+    font-weight: bold !important;
+    font-size: 10pt !important;
+  }
+}

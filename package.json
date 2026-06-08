@@ -1,0 +1,18 @@
+{
+  "name": "invoice-tracker",
+  "version": "1.0.0",
+  "description": "Professional business invoice tracker application.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y http-server -p 3000"
+  },
+  "keywords": [
+    "invoice",
+    "tracker",
+    "billing",
+    "ledger",
+    "client-portal"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}
