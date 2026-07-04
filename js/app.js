@@ -18,6 +18,7 @@ class App {
   }
 
   init() {
+    this.setupAuth();
     this.store.updateAllOverdueStatuses();
     this.setupTheme();
     this.setupNavigation();
@@ -609,6 +610,121 @@ class App {
         exportToCSV(clients, headers, keys, `client_directory_${new Date().toISOString().split('T')[0]}.csv`);
       };
     }
+  }
+
+  setupAuth() {
+    const token = localStorage.getItem('invoice_tracker_user_token');
+    const authScreen = document.getElementById('auth-screen');
+    const appContainer = document.querySelector('.app-container');
+
+    if (!token) {
+      authScreen.style.display = 'flex';
+      appContainer.style.display = 'none';
+      this.setupAuthForms();
+    } else {
+      authScreen.style.display = 'none';
+      appContainer.style.display = 'flex';
+      this.store.syncWithBackend();
+    }
+
+    const logoutBtn = document.getElementById('logout-btn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('invoice_tracker_user_token');
+        localStorage.removeItem('invoice_tracker_user_email');
+        localStorage.removeItem('business_invoice_tracker_db');
+        window.location.reload();
+      });
+    }
+  }
+
+  setupAuthForms() {
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const errorMsg = document.getElementById('auth-error-msg');
+    
+    const goToRegister = document.getElementById('go-to-register');
+    const goToLogin = document.getElementById('go-to-login');
+    const subtitle = document.getElementById('auth-subtitle');
+
+    goToRegister.addEventListener('click', (e) => {
+      e.preventDefault();
+      loginForm.style.display = 'none';
+      registerForm.style.display = 'block';
+      subtitle.textContent = 'Create an account to start billing';
+      errorMsg.style.display = 'none';
+    });
+
+    goToLogin.addEventListener('click', (e) => {
+      e.preventDefault();
+      registerForm.style.display = 'none';
+      loginForm.style.display = 'block';
+      subtitle.textContent = 'Sign in to manage your professional invoices';
+      errorMsg.style.display = 'none';
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      })
+      .then(res => {
+        if (!res.ok) {
+          return res.json().then(data => { throw new Error(data.error || 'Login failed') });
+        }
+        return res.json();
+      })
+      .then(data => {
+        localStorage.setItem('invoice_tracker_user_token', data.token);
+        localStorage.setItem('invoice_tracker_user_email', data.email);
+        localStorage.removeItem('business_invoice_tracker_db');
+        window.location.reload();
+      })
+      .catch(err => {
+        errorMsg.textContent = err.message;
+        errorMsg.style.display = 'block';
+      });
+    });
+
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('register-email').value;
+      const password = document.getElementById('register-password').value;
+      const confirm = document.getElementById('register-confirm').value;
+
+      if (password !== confirm) {
+        errorMsg.textContent = 'Passwords do not match';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      })
+      .then(res => {
+        if (!res.ok) {
+          return res.json().then(data => { throw new Error(data.error || 'Registration failed') });
+        }
+        return res.json();
+      })
+      .then(data => {
+        localStorage.setItem('invoice_tracker_user_token', data.token);
+        localStorage.setItem('invoice_tracker_user_email', data.email);
+        localStorage.removeItem('business_invoice_tracker_db');
+        window.location.reload();
+      })
+      .catch(err => {
+        errorMsg.textContent = err.message;
+        errorMsg.style.display = 'block';
+      });
+    });
   }
 }
 

@@ -1,0 +1,21 @@
+# fly.toml app configuration for Fly.io
+# Run 'fly launch' to configure and deploy this application automatically.
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  DATABASE_PATH = "/data/database.sqlite"
+  JWT_SECRET = "change-this-to-a-secure-secret-in-production"
+
+[[mounts]]
+  source = "invoice_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_start_machines = true
+  auto_stop_machines = true

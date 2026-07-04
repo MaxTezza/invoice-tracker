@@ -232,6 +232,32 @@ export class Store {
       console.error('Error loading data from LocalStorage', e);
       this.resetToMockData();
     }
+    this.syncWithBackend();
+  }
+
+  syncWithBackend() {
+    const token = localStorage.getItem('invoice_tracker_user_token');
+    if (!token) return;
+
+    fetch('/api/db', {
+      headers: {
+        'Authorization': `Bearer ${token}`
+      }
+    })
+      .then(res => {
+        if (!res.ok) throw new Error('Network response not ok');
+        return res.json();
+      })
+      .then(serverData => {
+        if (serverData && typeof serverData === 'object' && Object.keys(serverData).length > 0) {
+          this.data = serverData;
+          localStorage.setItem(STORE_KEY, JSON.stringify(this.data));
+          window.dispatchEvent(new CustomEvent('invoiceStoreUpdated'));
+        }
+      })
+      .catch(err => {
+        console.warn('Backend sync failed, using offline LocalStorage state:', err);
+      });
   }
 
   saveToLocalStorage() {
@@ -241,6 +267,24 @@ export class Store {
     } catch (e) {
       console.error('Error saving data to LocalStorage', e);
     }
+    this.pushToBackend();
+  }
+
+  pushToBackend() {
+    const token = localStorage.getItem('invoice_tracker_user_token');
+    if (!token) return;
+
+    fetch('/api/db', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify(this.data)
+    })
+    .catch(err => {
+      console.error('Failed to sync changes to backend database:', err);
+    });
   }
 
   resetToMockData() {

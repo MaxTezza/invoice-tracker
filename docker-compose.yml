@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATABASE_PATH=/app/data/database.sqlite
+      - PORT=3000
+      - JWT_SECRET=change-this-to-a-secure-secret-in-production
+    restart: unless-stopped

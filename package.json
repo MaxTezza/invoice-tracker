@@ -4,7 +4,13 @@
   "description": "Professional business invoice tracker application.",
   "main": "index.html",
   "scripts": {
-    "start": "npx -y http-server -p 3000"
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
+    "sqlite3": "^5.1.7"
   },
   "keywords": [
     "invoice",
